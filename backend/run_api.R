@@ -25,5 +25,5 @@ cat("Swagger: http://127.0.0.1:8000/__docs__/\n")
 
 api$run(
   host = "0.0.0.0",
-  port = 8000
+  port = as.integer(Sys.getenv("PORT", "8000"))
 )

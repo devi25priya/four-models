@@ -1,4 +1,4 @@
-const API="http://127.0.0.1:8000";
+const API="https://four-models-api.onrender.com";
 let current="";
 let chart=null;
 

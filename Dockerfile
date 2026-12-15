@@ -3,7 +3,9 @@ FROM rocker/r-ver:4.4.2
 
 WORKDIR /app
 
-RUN R -e "install.packages(c('plumber','jsonlite','randomForest','rpart'), repos='https://cloud.r-project.org')"
+RUN Rscript -e "install.packages('plumber', repos='https://cloud.r-project.org', dependencies=TRUE)" && \
+    Rscript -e "install.packages(c('jsonlite','randomForest','rpart'), repos='https://cloud.r-project.org', dependencies=TRUE)" && \
+    Rscript -e "stopifnot(requireNamespace('plumber', quietly=TRUE))"
 
 COPY backend/ /app/backend/
 

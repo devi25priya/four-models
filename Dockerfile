@@ -3,9 +3,19 @@ FROM rocker/r-ver:4.4.2
 
 WORKDIR /app
 
-RUN Rscript -e "install.packages('plumber', repos='https://cloud.r-project.org', dependencies=TRUE)" && \
-    Rscript -e "install.packages(c('jsonlite','randomForest','rpart'), repos='https://cloud.r-project.org', dependencies=TRUE)" && \
-    Rscript -e "stopifnot(requireNamespace('plumber', quietly=TRUE))"
+# Install required Linux libraries
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libssl-dev \
+    libcurl4-openssl-dev \
+    libxml2-dev \
+    pkg-config \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install only required R dependencies
+RUN Rscript -e "install.packages(c('plumber','jsonlite','randomForest','rpart'), repos='https://cloud.r-project.org', dependencies=NA)"
+
+# Verify Plumber installation
+RUN Rscript -e "stopifnot(requireNamespace('plumber', quietly=TRUE))"
 
 COPY backend/ /app/backend/
 
